@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+} 
+
+/* Material Type Select Styles */
+.react-select-container {
+  width: 100% !important;
+  position: relative !important;
+}
+
+/* Control (main input) styles */
+.react-select-container .react-select__control {
+  min-height: 42px;
+  border-color: #e5e7eb;
+  background-color: white;
+  position: relative;
+  z-index: 2;
+}
+
+.react-select-container .react-select__control:hover {
+  border-color: #d1d5db;
+}
+
+.react-select-container .react-select__control--is-focused {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 1px #6366f1 !important;
+}
+
+/* Menu portal styles */
+.react-select__menu-portal {
+  z-index: 99999 !important;
+  position: fixed !important;
+  pointer-events: auto !important;
+  background: transparent !important;
+}
+
+/* Menu styles */
+.react-select__menu {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: white !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+  z-index: 99999 !important;
+}
+
+.react-select__menu-list {
+  padding: 8px !important;
+  background: white !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Group styles */
+.react-select-container .react-select__group {
+  padding: 0 !important;
+  margin-bottom: 8px !important;
+  border-radius: 6px;
+  overflow: hidden;
+  background: white !important;
+}
+
+.react-select-container .react-select__group-heading {
+  background-color: #f9fafb;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Options grid layout */
+.react-select-container .react-select__group > div {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 4px !important;
+  padding: 0 4px !important;
+  background: white !important;
+}
+
+/* Option styles */
+.react-select-container .react-select__option {
+  padding: 8px 12px !important;
+  cursor: pointer !important;
+  font-size: 0.875rem !important;
+  border-radius: 4px !important;
+  background: white !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.react-select-container .react-select__option:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.react-select-container .react-select__option--is-selected {
+  background-color: #e0e7ff !important;
+  color: #4f46e5 !important;
+}
+
+.react-select-container .react-select__option--is-focused {
+  background-color: #f3f4f6 !important;
+}
+
+/* Multi-value (selected items) styles */
+.react-select-container .react-select__multi-value {
+  background-color: #f3f4f6;
+  border-radius: 4px;
+  margin: 2px;
+}
+
+.react-select-container .react-select__multi-value__label {
+  color: #374151;
+  font-size: 0.875rem;
+  padding: 2px 6px;
+}
+
+.react-select-container .react-select__multi-value__remove {
+  color: #6b7280;
+  padding: 0 4px;
+  border-radius: 0 4px 4px 0;
+}
+
+.react-select-container .react-select__multi-value__remove:hover {
+  background-color: #ef4444;
+  color: white;
+}
+
+/* Scrollbar styles */
+.react-select-container .react-select__menu-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.react-select-container .react-select__menu-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.react-select-container .react-select__menu-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.react-select-container .react-select__menu-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.react-select-container .react-select__menu-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Fix stacking context for parent elements */
+.motion-div {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Fix for add row button */
+.add-row-button {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Fix for overlapping issues */
+[data-radix-popper-content-wrapper] {
+  z-index: 99999 !important;
+} 

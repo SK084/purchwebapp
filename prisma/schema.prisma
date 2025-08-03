@@ -1,0 +1,149 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["mongoDb"]
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Transporter {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PurchaseOrder {
+  id        String     @id @default(auto()) @map("_id") @db.ObjectId
+  poNumber  String     @unique
+  vendor    Vendor     @relation(fields: [vendorId], references: [id])
+  vendorId  String     @db.ObjectId
+  material  Material   @relation(fields: [materialId], references: [id])
+  materialId String    @db.ObjectId
+  quantity  Float
+  amount    Float
+  payments  Payment[]
+  dispatches Dispatch[]
+  receipts  Receipt[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Vendor {
+  id            String         @id @default(auto()) @map("_id") @db.ObjectId
+  name          String
+  purchaseOrders PurchaseOrder[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Material {
+  id            String         @id @default(auto()) @map("_id") @db.ObjectId
+  name          String
+  unit          String
+  purchaseOrders PurchaseOrder[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Payment {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  amount        Float
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
+  purchaseOrderId String      @db.ObjectId
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Dispatch {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  quantity      Float
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
+  purchaseOrderId String      @db.ObjectId
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Receipt {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  quantity      Float
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
+  purchaseOrderId String      @db.ObjectId
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Account {
+  id                String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String  @db.ObjectId
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  sessionToken String   @unique
+  userId       String   @db.ObjectId
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Calculation {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  type        String
+  material    String
+  dimensions  Json
+  result      Float
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model User {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  name          String?
+  email         String?       @unique
+  emailVerified DateTime?
+  password      String?
+  image         String?
+  role          String       @default("user")
+  accounts      Account[]
+  sessions      Session[]
+  calculations  Calculation[]
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Arc {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  serialNo    Int      @unique @default(autoincrement())
+  material    String
+  season      String
+  document    String?  // URL or path to the document
+  fileName    String?  // Original file name
+  fileType    String?  // MIME type of the file
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+} 

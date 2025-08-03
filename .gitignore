@@ -1,0 +1,19 @@
+# Node modules ko ignore karo
+node_modules/
+
+# Next.js build folder
+.next/
+
+# Environment variables
+.env
+
+# OS-specific junk files
+.DS_Store
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Optional: VSCode settings
+.vscode/
